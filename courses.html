@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luminary — Learn Without Limits</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --ink: #1A1410;
+    --amber: #D4820A;
+    --amber-light: #F2A830;
+    --rust: #C14B2A;
+    --sage: #4A6741;
+    --warm-gray: #8A7E74;
+    --card-bg: #FDFAF5;
+    --border: #E2D9CC;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(245, 240, 232, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .logo span { color: var(--amber); }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  nav ul a {
+    text-decoration: none;
+    color: var(--warm-gray);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: color 0.2s;
+    letter-spacing: 0.02em;
+  }
+
+  nav ul a:hover { color: var(--ink); }
+
+  .nav-cta {
+    background: var(--ink) !important;
+    color: var(--cream) !important;
+    padding: 9px 20px;
+    border-radius: 100px;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--amber) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 5% 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    top: 50%;
+    left: -2%;
+    transform: translateY(-50%);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(100px, 18vw, 260px);
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(26,20,16,0.06);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: -0.03em;
+    user-select: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--amber);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: white;
+    border-radius: 50%;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--amber);
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--warm-gray);
+    max-width: 500px;
+    margin-bottom: 40px;
+    font-weight: 400;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 14px 32px;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: all 0.25s;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-primary:hover {
+    background: var(--amber);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(212,130,10,0.3);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    padding: 14px 32px;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border: 1.5px solid var(--border);
+    transition: all 0.25s;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  .hero-stats {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+
+  .stat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px 28px;
+    text-align: center;
+    box-shadow: 0 4px 24px rgba(26,20,16,0.06);
+    min-width: 140px;
+  }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--amber);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--warm-gray);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 100px 5%;
+  }
+
+  .section-tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .section-subtitle {
+    font-size: 1rem;
+    color: var(--warm-gray);
+    max-width: 500px;
+    line-height: 1.7;
+    margin-bottom: 60px;
+  }
+
+  /* CATEGORIES */
+  .categories { background: var(--ink); }
+
+  .categories .section-tag { color: var(--amber-light); }
+  .categories .section-title { color: var(--cream); }
+  .categories .section-subtitle { color: rgba(245,240,232,0.5); }
+
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+  }
+
+  .category-chip {
+    background: rgba(245,240,232,0.06);
+    border: 1px solid rgba(245,240,232,0.1);
+    border-radius: 12px;
+    padding: 22px 24px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .category-chip:hover {
+    background: var(--amber);
+    border-color: var(--amber);
+    transform: translateY(-3px);
+  }
+
+  .category-chip .icon {
+    font-size: 1.6rem;
+  }
+
+  .category-chip .name {
+    color: var(--cream);
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  .category-chip .count {
+    color: rgba(245,240,232,0.4);
+    font-size: 0.75rem;
+    margin-top: 2px;
+  }
+
+  /* COURSES */
+  .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 28px;
+  }
+
+  .course-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .course-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(26,20,16,0.12);
+    border-color: transparent;
+  }
+
+  .course-card:hover .course-thumb { transform: scale(1.05); }
+
+  .course-thumb-wrap {
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .course-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .course-thumb-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    transition: transform 0.5s ease;
+  }
+
+  .course-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: var(--ink);
+    color: var(--cream);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 100px;
+  }
+
+  .course-badge.bestseller { background: var(--amber); }
+  .course-badge.new { background: var(--sage); }
+
+  .course-body {
+    padding: 22px;
+  }
+
+  .course-category {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 8px;
+  }
+
+  .course-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 10px;
+    color: var(--ink);
+  }
+
+  .course-instructor {
+    font-size: 0.8rem;
+    color: var(--warm-gray);
+    margin-bottom: 14px;
+  }
+
+  .course-meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 0.78rem;
+    color: var(--warm-gray);
+    margin-bottom: 18px;
+  }
+
+  .course-meta span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .stars { color: var(--amber); }
+
+  .course-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  .price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--ink);
+  }
+
+  .price-orig {
+    font-size: 0.85rem;
+    color: var(--warm-gray);
+    text-decoration: line-through;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    margin-left: 4px;
+  }
+
+  .add-btn {
+    background: var(--ink);
+    color: var(--cream);
+    border: none;
+    border-radius: 100px;
+    padding: 9px 18px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .add-btn:hover { background: var(--amber); transform: scale(1.05); }
+
+  /* FEATURED */
+  .featured-strip {
+    background: linear-gradient(135deg, var(--amber) 0%, var(--rust) 100%);
+    padding: 80px 5%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .featured-strip .section-tag { color: rgba(255,255,255,0.7); }
+  .featured-strip .section-title { color: white; }
+  .featured-strip .section-subtitle { color: rgba(255,255,255,0.7); max-width: 100%; }
+
+  .featured-highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .highlight {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 14px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+
+  .highlight:hover {
+    background: rgba(255,255,255,0.2);
+    transform: translateX(6px);
+  }
+
+  .highlight-icon {
+    width: 48px; height: 48px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+
+  .highlight-text h4 {
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+
+  .highlight-text p {
+    color: rgba(255,255,255,0.65);
+    font-size: 0.8rem;
+  }
+
+  /* INSTRUCTORS */
+  .instructors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+  }
+
+  .instructor-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px 24px;
+    text-align: center;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+
+  .instructor-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 48px rgba(26,20,16,0.1);
+  }
+
+  .avatar {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    margin: 0 auto 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    border: 3px solid var(--border);
+    background: var(--cream);
+  }
+
+  .instructor-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .instructor-role {
+    font-size: 0.8rem;
+    color: var(--amber);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .instructor-stats {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    font-size: 0.78rem;
+    color: var(--warm-gray);
+  }
+
+  /* TESTIMONIALS */
+  .testimonials { background: #F0EBE0; }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  .testimonial-card {
+    background: white;
+    border-radius: 20px;
+    padding: 28px;
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+
+  .testimonial-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(26,20,16,0.08);
+  }
+
+  .quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    color: var(--amber);
+    line-height: 0.8;
+    margin-bottom: 16px;
+    font-weight: 900;
+  }
+
+  .testimonial-text {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: #3A3530;
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .author-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    border: 2px solid var(--border);
+  }
+
+  .author-name {
+    font-weight: 600;
+    font-size: 0.875rem;
+  }
+
+  .author-course {
+    font-size: 0.75rem;
+    color: var(--warm-gray);
+  }
+
+  /* PRICING */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 900px;
+  }
+
+  .pricing-card {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 24px;
+    padding: 36px 28px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pricing-card.featured {
+    background: var(--ink);
+    border-color: var(--ink);
+    transform: scale(1.04);
+  }
+
+  .pricing-card:not(.featured):hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 48px rgba(26,20,16,0.1);
+  }
+
+  .plan-name {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 8px;
+  }
+
+  .pricing-card.featured .plan-name { color: var(--amber-light); }
+
+  .plan-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 4px;
+    color: var(--ink);
+  }
+
+  .pricing-card.featured .plan-price { color: var(--cream); }
+
+  .plan-period {
+    font-size: 0.8rem;
+    color: var(--warm-gray);
+    margin-bottom: 24px;
+  }
+
+  .pricing-card.featured .plan-period { color: rgba(245,240,232,0.5); }
+
+  .plan-features {
+    list-style: none;
+    margin-bottom: 28px;
+  }
+
+  .plan-features li {
+    font-size: 0.875rem;
+    color: #3A3530;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .pricing-card.featured .plan-features li {
+    color: rgba(245,240,232,0.8);
+    border-color: rgba(245,240,232,0.1);
+  }
+
+  .plan-features li::before {
+    content: '✓';
+    color: var(--sage);
+    font-weight: 700;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+
+  .pricing-card.featured .plan-features li::before { color: var(--amber-light); }
+
+  .plan-btn {
+    width: 100%;
+    padding: 13px;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+    border: 1.5px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+  }
+
+  .plan-btn:hover { background: var(--ink); color: var(--cream); }
+
+  .pricing-card.featured .plan-btn {
+    background: var(--amber);
+    border-color: var(--amber);
+    color: white;
+  }
+
+  .pricing-card.featured .plan-btn:hover {
+    background: var(--amber-light);
+    border-color: var(--amber-light);
+  }
+
+  /* BANNER */
+  .enroll-banner {
+    background: var(--sage);
+    padding: 80px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .enroll-banner .section-title { color: var(--cream); margin-bottom: 12px; }
+  .enroll-banner .section-subtitle { color: rgba(245,240,232,0.65); margin-bottom: 0; }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    padding: 80px 5% 40px;
+    color: rgba(245,240,232,0.7);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 60px;
+  }
+
+  .footer-brand .logo { color: var(--cream); display: block; margin-bottom: 16px; }
+  .footer-brand p { font-size: 0.875rem; line-height: 1.7; }
+
+  .footer-col h5 {
+    color: var(--cream);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+  .footer-col ul a {
+    color: rgba(245,240,232,0.5);
+    text-decoration: none;
+    font-size: 0.875rem;
+    transition: color 0.2s;
+  }
+
+  .footer-col ul a:hover { color: var(--amber); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 32px;
+    border-top: 1px solid rgba(245,240,232,0.08);
+    font-size: 0.8rem;
+  }
+
+  /* CART */
+  .cart-icon {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    width: 56px; height: 56px;
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    cursor: pointer;
+    z-index: 200;
+    box-shadow: 0 8px 32px rgba(26,20,16,0.3);
+    transition: all 0.3s;
+  }
+
+  .cart-icon:hover { background: var(--amber); transform: scale(1.1); }
+
+  .cart-count {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 22px; height: 22px;
+    background: var(--rust);
+    color: white;
+    border-radius: 50%;
+    font-size: 0.7rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    display: none;
+  }
+
+  .cart-count.visible { display: flex; }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(26,20,16,0.7);
+    backdrop-filter: blur(6px);
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .modal-overlay.active { opacity: 1; pointer-events: all; }
+
+  .modal {
+    background: var(--card-bg);
+    border-radius: 24px;
+    padding: 40px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    transform: scale(0.9);
+    transition: transform 0.3s;
+  }
+
+  .modal-overlay.active .modal { transform: scale(1); }
+
+  .modal h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    margin-bottom: 24px;
+    font-weight: 700;
+  }
+
+  .cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 12px;
+  }
+
+  .cart-item-info { flex: 1; }
+  .cart-item-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 3px; }
+  .cart-item-price { color: var(--amber); font-weight: 700; font-family: 'Playfair Display', serif; }
+
+  .remove-btn {
+    background: none;
+    border: none;
+    color: var(--warm-gray);
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: color 0.2s;
+    padding: 4px;
+  }
+
+  .remove-btn:hover { color: var(--rust); }
+
+  .cart-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+
+  .cart-total span:last-child {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--amber);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 100px;
+    right: 32px;
+    background: var(--ink);
+    color: var(--cream);
+    padding: 12px 20px;
+    border-radius: 100px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    z-index: 400;
+    transform: translateY(20px);
+    opacity: 0;
+    transition: all 0.3s;
+    pointer-events: none;
+  }
+
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* SEARCH */
+  .search-bar {
+    display: flex;
+    align-items: center;
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: 100px;
+    padding: 12px 20px;
+    gap: 12px;
+    max-width: 440px;
+    margin-bottom: 48px;
+    transition: border-color 0.2s;
+  }
+
+  .search-bar:focus-within { border-color: var(--amber); }
+
+  .search-bar input {
+    border: none;
+    outline: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    flex: 1;
+    background: transparent;
+    color: var(--ink);
+  }
+
+  .search-bar input::placeholder { color: var(--warm-gray); }
+
+  .filter-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+
+  .filter-btn {
+    padding: 8px 18px;
+    border-radius: 100px;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--ink);
+  }
+
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--cream);
+  }
+
+  @media (max-width: 768px) {
+    .hero-stats { display: none; }
+    .featured-strip, .footer-grid { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .pricing-card.featured { transform: none; }
+    nav ul { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Lumi<span>nary</span></div>
+  <ul>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#instructors">Instructors</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#" class="nav-cta" onclick="openCart()">My Cart</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text">LEARN</div>
+  <div class="hero-content">
+    <div class="hero-tag">✦ Over 12,000 students enrolled</div>
+    <h1>Master skills<br>that <em>matter</em><br>most.</h1>
+    <p>World-class courses taught by industry experts. Learn at your own pace and unlock your full potential.</p>
+    <div class="hero-actions">
+      <a href="#courses" class="btn-primary">Browse Courses →</a>
+      <a href="#pricing" class="btn-secondary">View Plans</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-card">
+      <div class="stat-number">240+</div>
+      <div class="stat-label">Courses</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">98%</div>
+      <div class="stat-label">Satisfaction</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">40+</div>
+      <div class="stat-label">Instructors</div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <div class="section-tag">Explore Topics</div>
+  <h2 class="section-title" style="color:var(--cream)">What do you want<br>to learn today?</h2>
+  <p class="section-subtitle">From business to creative arts, we have it all.</p>
+  <div class="categories-grid reveal">
+    <div class="category-chip"><span class="icon">💻</span><div><div class="name">Development</div><div class="count">64 courses</div></div></div>
+    <div class="category-chip"><span class="icon">📊</span><div><div class="name">Data Science</div><div class="count">38 courses</div></div></div>
+    <div class="category-chip"><span class="icon">🎨</span><div><div class="name">Design</div><div class="count">52 courses</div></div></div>
+    <div class="category-chip"><span class="icon">📈</span><div><div class="name">Business</div><div class="count">45 courses</div></div></div>
+    <div class="category-chip"><span class="icon">📷</span><div><div class="name">Photography</div><div class="count">27 courses</div></div></div>
+    <div class="category-chip"><span class="icon">🎵</span><div><div class="name">Music</div><div class="count">19 courses</div></div></div>
+    <div class="category-chip"><span class="icon">🧠</span><div><div class="name">Psychology</div><div class="count">22 courses</div></div></div>
+    <div class="category-chip"><span class="icon">✍️</span><div><div class="name">Writing</div><div class="count">31 courses</div></div></div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="section-tag">Featured Courses</div>
+  <h2 class="section-title">Top picks<br>for you</h2>
+  <p class="section-subtitle">Handpicked courses from our most loved instructors.</p>
+
+  <div class="search-bar">
+    <span>🔍</span>
+    <input type="text" placeholder="Search any course..." oninput="filterCourses(this.value)" id="searchInput">
+  </div>
+
+  <div class="filter-row">
+    <button class="filter-btn active" onclick="setFilter('all', this)">All</button>
+    <button class="filter-btn" onclick="setFilter('development', this)">Development</button>
+    <button class="filter-btn" onclick="setFilter('design', this)">Design</button>
+    <button class="filter-btn" onclick="setFilter('business', this)">Business</button>
+    <button class="filter-btn" onclick="setFilter('data', this)">Data Science</button>
+  </div>
+
+  <div class="courses-grid reveal" id="coursesGrid"></div>
+</section>
+
+<!-- FEATURED STRIP -->
+<div class="featured-strip reveal">
+  <div>
+    <div class="section-tag">Why Luminary?</div>
+    <h2 class="section-title" style="color:white; font-size: clamp(1.8rem, 3.5vw, 2.8rem);">Learning that<br>transforms careers</h2>
+    <p class="section-subtitle">We partner with industry leaders to bring you curriculum that's always current, always relevant.</p>
+    <a href="#courses" class="btn-primary" style="background:white; color: var(--rust); margin-top: 8px;">Start Learning →</a>
+  </div>
+  <div class="featured-highlights">
+    <div class="highlight"><div class="highlight-icon">🏆</div><div class="highlight-text"><h4>Industry-Recognized Certificates</h4><p>Share your achievements with employers</p></div></div>
+    <div class="highlight"><div class="highlight-icon">🔄</div><div class="highlight-text"><h4>Lifetime Course Access</h4><p>Learn at your own pace, anytime</p></div></div>
+    <div class="highlight"><div class="highlight-icon">💬</div><div class="highlight-text"><h4>Community & Mentorship</h4><p>Connect with peers and experts</p></div></div>
+    <div class="highlight"><div class="highlight-icon">📱</div><div class="highlight-text"><h4>Learn on Any Device</h4><p>Mobile app with offline downloads</p></div></div>
+  </div>
+</div>
+
+<!-- INSTRUCTORS -->
+<section id="instructors">
+  <div class="section-tag">Top Instructors</div>
+  <h2 class="section-title">Learn from<br>the best</h2>
+  <p class="section-subtitle">Our instructors are active practitioners in their fields — not just teachers.</p>
+  <div class="instructors-grid reveal">
+    <div class="instructor-card"><div class="avatar">👩‍💻</div><div class="instructor-name">Sofia Chen</div><div class="instructor-role">Full-Stack Engineer</div><div class="instructor-stats"><span>⭐ 4.9</span><span>8,200 students</span></div></div>
+    <div class="instructor-card"><div class="avatar">👨‍🎨</div><div class="instructor-name">Marcus Webb</div><div class="instructor-role">UI/UX Designer</div><div class="instructor-stats"><span>⭐ 4.8</span><span>6,500 students</span></div></div>
+    <div class="instructor-card"><div class="avatar">👩‍🔬</div><div class="instructor-name">Priya Sharma</div><div class="instructor-role">Data Scientist</div><div class="instructor-stats"><span>⭐ 4.9</span><span>11,200 students</span></div></div>
+    <div class="instructor-card"><div class="avatar">👨‍💼</div><div class="instructor-name">James Okafor</div><div class="instructor-role">Growth Strategist</div><div class="instructor-stats"><span>⭐ 4.7</span><span>4,800 students</span></div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-tag">Student Stories</div>
+  <h2 class="section-title">What our<br>students say</h2>
+  <p class="section-subtitle">Real results from real people.</p>
+  <div class="testimonials-grid reveal">
+    <div class="testimonial-card"><div class="quote-mark">"</div><p class="testimonial-text">Luminary completely changed my career trajectory. Within 3 months I landed a junior developer job, doubling my salary.</p><div class="testimonial-author"><div class="author-avatar">👩</div><div><div class="author-name">Amara Diallo</div><div class="author-course">React Mastery Course</div></div></div></div>
+    <div class="testimonial-card"><div class="quote-mark">"</div><p class="testimonial-text">The UI/UX design course was outstanding. The instructor's real-world examples made everything click. Absolutely worth it.</p><div class="testimonial-author"><div class="author-avatar">👨</div><div><div class="author-name">Tobias Krüger</div><div class="author-course">UI/UX Design Bootcamp</div></div></div></div>
+    <div class="testimonial-card"><div class="quote-mark">"</div><p class="testimonial-text">I've taken many online courses, but Luminary's Data Science track is genuinely the most comprehensive and practical.</p><div class="testimonial-author"><div class="author-avatar">👩</div><div><div class="author-name">Yuki Tanaka</div><div class="author-course">Data Science Fundamentals</div></div></div></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-tag">Pricing Plans</div>
+  <h2 class="section-title">Simple,<br>transparent pricing</h2>
+  <p class="section-subtitle">No hidden fees. Cancel anytime.</p>
+  <div class="pricing-grid reveal">
+    <div class="pricing-card">
+      <div class="plan-name">Starter</div>
+      <div class="plan-price">$0</div>
+      <div class="plan-period">Free forever</div>
+      <ul class="plan-features">
+        <li>5 free courses</li>
+        <li>Community access</li>
+        <li>Basic certificates</li>
+        <li>Mobile app</li>
+      </ul>
+      <button class="plan-btn">Get Started</button>
+    </div>
+    <div class="pricing-card featured">
+      <div class="plan-name">Pro ✦ Most Popular</div>
+      <div class="plan-price">$29</div>
+      <div class="plan-period">per month, billed annually</div>
+      <ul class="plan-features">
+        <li>All 240+ courses</li>
+        <li>Lifetime certificate access</li>
+        <li>Priority support</li>
+        <li>Offline downloads</li>
+        <li>New courses monthly</li>
+      </ul>
+      <button class="plan-btn">Start Pro Trial</button>
+    </div>
+    <div class="pricing-card">
+      <div class="plan-name">Team</div>
+      <div class="plan-price">$79</div>
+      <div class="plan-period">per month, up to 10 seats</div>
+      <ul class="plan-features">
+        <li>Everything in Pro</li>
+        <li>Team dashboard</li>
+        <li>Usage analytics</li>
+        <li>Custom learning paths</li>
+      </ul>
+      <button class="plan-btn">Contact Sales</button>
+    </div>
+  </div>
+</section>
+
+<!-- ENROLL BANNER -->
+<div class="enroll-banner reveal">
+  <div>
+    <h2 class="section-title">Ready to start<br>your journey?</h2>
+    <p class="section-subtitle">Join 12,000+ learners. First month free.</p>
+  </div>
+  <a href="#pricing" class="btn-primary" style="background:white; color: var(--sage); font-size: 1rem; padding: 16px 36px; white-space: nowrap;">Enroll Today →</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo">Lumi<span style="color:var(--amber)">nary</span></span>
+      <p>Empowering learners worldwide with world-class education, one course at a time.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Learn</h5>
+      <ul>
+        <li><a href="#">All Courses</a></li>
+        <li><a href="#">Certificates</a></li>
+        <li><a href="#">Learning Paths</a></li>
+        <li><a href="#">Free Courses</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Support</h5>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Luminary. All rights reserved.</span>
+    <span style="color: rgba(245,240,232,0.3);">Made with ✦ for learners everywhere</span>
+  </div>
+</footer>
+
+<!-- CART FAB -->
+<div class="cart-icon" onclick="openCart()">
+  🛒
+  <div class="cart-count" id="cartCount">0</div>
+</div>
+
+<!-- CART MODAL -->
+<div class="modal-overlay" id="cartModal" onclick="closeCartOutside(event)">
+  <div class="modal">
+    <h3>Your Cart 🛒</h3>
+    <div id="cartItems"></div>
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">$0</span>
+    </div>
+    <button class="btn-primary" style="width:100%; justify-content:center; font-size:1rem; padding: 14px;" onclick="checkout()">Checkout →</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+const courses = [
+  { id:1, title:"React & Next.js Mastery", cat:"development", instructor:"Sofia Chen", price:89, orig:149, rating:4.9, students:8200, hours:42, badge:"bestseller", emoji:"⚛️", color:"#E8F4F8" },
+  { id:2, title:"UI/UX Design Bootcamp", cat:"design", instructor:"Marcus Webb", price:79, orig:129, rating:4.8, students:6500, hours:38, badge:"bestseller", emoji:"🎨", color:"#F8EEF0" },
+  { id:3, title:"Data Science with Python", cat:"data", instructor:"Priya Sharma", price:99, orig:179, rating:4.9, students:11200, hours:56, badge:"bestseller", emoji:"📊", color:"#EEF4F0" },
+  { id:4, title:"Growth Marketing Strategy", cat:"business", instructor:"James Okafor", price:69, orig:119, rating:4.7, students:4800, hours:28, badge:"new", emoji:"📈", color:"#FFF3E0" },
+  { id:5, title:"Node.js & Express APIs", cat:"development", instructor:"Sofia Chen", price:79, orig:129, rating:4.8, students:5400, hours:34, badge:"", emoji:"🟢", color:"#E8F5E9" },
+  { id:6, title:"Brand Identity Design", cat:"design", instructor:"Marcus Webb", price:89, orig:149, rating:4.7, students:3200, hours:30, badge:"new", emoji:"✏️", color:"#FCE4EC" },
+  { id:7, title:"Machine Learning A–Z", cat:"data", instructor:"Priya Sharma", price:119, orig:199, rating:4.9, students:9800, hours:68, badge:"bestseller", emoji:"🤖", color:"#E3F2FD" },
+  { id:8, title:"Startup Fundamentals", cat:"business", instructor:"James Okafor", price:59, orig:99, rating:4.6, students:2900, hours:22, badge:"", emoji:"🚀", color:"#FFF8E1" },
+];
+
+let cart = [];
+let activeFilter = 'all';
+let searchQuery = '';
+
+function renderCourses() {
+  const grid = document.getElementById('coursesGrid');
+  const filtered = courses.filter(c => {
+    const matchFilter = activeFilter === 'all' || c.cat === activeFilter;
+    const matchSearch = c.title.toLowerCase().includes(searchQuery.toLowerCase()) || c.instructor.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchFilter && matchSearch;
+  });
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding: 60px; color:var(--warm-gray)"><div style="font-size:2.5rem; margin-bottom:16px">🔍</div><p style="font-size:1.1rem">No courses found. Try a different search.</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(c => `
+    <div class="course-card" onclick="addToCart(${c.id})">
+      <div class="course-thumb-wrap">
+        <div class="course-thumb-placeholder" style="background:${c.color}">${c.emoji}</div>
+        ${c.badge ? `<div class="course-badge ${c.badge}">${c.badge === 'bestseller' ? '🔥 Bestseller' : '✨ New'}</div>` : ''}
+      </div>
+      <div class="course-body">
+        <div class="course-category">${c.cat.charAt(0).toUpperCase()+c.cat.slice(1)}</div>
+        <div class="course-title">${c.title}</div>
+        <div class="course-instructor">by ${c.instructor}</div>
+        <div class="course-meta">
+          <span><span class="stars">★</span> ${c.rating}</span>
+          <span>👥 ${(c.students/1000).toFixed(1)}k</span>
+          <span>⏱ ${c.hours}h</span>
+        </div>
+        <div class="course-footer">
+          <div>
+            <span class="price">$${c.price}</span>
+            <span class="price-orig">$${c.orig}</span>
+          </div>
+          <button class="add-btn" onclick="event.stopPropagation(); addToCart(${c.id})">+ Enroll</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function setFilter(f, btn) {
+  activeFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCourses();
+}
+
+function filterCourses(q) {
+  searchQuery = q;
+  renderCourses();
+}
+
+function addToCart(id) {
+  const course = courses.find(c => c.id === id);
+  if (!course) return;
+  if (cart.find(c => c.id === id)) {
+    showToast(`"${course.title}" is already in your cart!`);
+    return;
+  }
+  cart.push(course);
+  updateCartUI();
+  showToast(`✓ Added "${course.title}" to cart`);
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(c => c.id !== id);
+  updateCartUI();
+  renderCartModal();
+}
+
+function updateCartUI() {
+  const count = document.getElementById('cartCount');
+  count.textContent = cart.length;
+  count.classList.toggle('visible', cart.length > 0);
+}
+
+function renderCartModal() {
+  const items = document.getElementById('cartItems');
+  if (!cart.length) {
+    items.innerHTML = `<div style="text-align:center; padding:32px; color:var(--warm-gray)"><div style="font-size:2.5rem; margin-bottom:12px">🛒</div><p>Your cart is empty.<br>Browse courses to get started!</p></div>`;
+    document.getElementById('cartTotal').textContent = '$0';
+    return;
+  }
+  items.innerHTML = cart.map(c => `
+    <div class="cart-item">
+      <span style="font-size:1.4rem">${c.emoji}</span>
+      <div class="cart-item-info">
+        <div class="cart-item-title">${c.title}</div>
+        <div class="cart-item-price">$${c.price}</div>
+      </div>
+      <button class="remove-btn" onclick="removeFromCart(${c.id})">✕</button>
+    </div>
+  `).join('');
+  const total = cart.reduce((s, c) => s + c.price, 0);
+  document.getElementById('cartTotal').textContent = `$${total}`;
+}
+
+function openCart() {
+  renderCartModal();
+  document.getElementById('cartModal').classList.add('active');
+}
+
+function closeCartOutside(e) {
+  if (e.target === document.getElementById('cartModal')) {
+    document.getElementById('cartModal').classList.remove('active');
+  }
+}
+
+function checkout() {
+  if (!cart.length) { showToast('Add courses to cart first!'); return; }
+  const total = cart.reduce((s, c) => s + c.price, 0);
+  cart = [];
+  updateCartUI();
+  document.getElementById('cartModal').classList.remove('active');
+  showToast(`🎉 Order placed! Total: $${total}. Happy learning!`);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// REVEAL ANIMATION
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// INIT
+renderCourses();
+</script>
+</body>
+</html>
